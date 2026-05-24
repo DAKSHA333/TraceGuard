@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TraceGuard Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LLM Security Gateway</p>
+          <h1>TraceGuard Dashboard</h1>
+        </div>
+        <a class="docs-link" href="/docs">API Docs</a>
+      </header>
+
+      <section class="workspace">
+        <form id="evaluate-form" class="input-panel">
+          <div class="field-row">
+            <label for="session-id">Session ID</label>
+            <input id="session-id" name="session_id" placeholder="optional-session-id" />
+          </div>
+
+          <div class="field-row">
+            <label for="prompt">Prompt</label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="9"
+              placeholder="Enter a prompt to inspect..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-row">
+            <label for="file-upload">File Upload</label>
+            <input
+              id="file-upload"
+              name="file"
+              type="file"
+              accept=".txt,.md,.json,.csv,.pdf"
+            />
+          </div>
+
+          <button class="primary-action" type="submit">Evaluate Prompt</button>
+          <p id="status" class="status" role="status"></p>
+        </form>
+
+        <section class="decision-card" id="decision-card">
+          <p class="section-label">Decision</p>
+          <div class="decision-pill allow" id="final-decision">Ready</div>
+          <div class="score-grid">
+            <div>
+              <span>Risk</span>
+              <strong id="risk-score">-</strong>
+            </div>
+            <div>
+              <span>Trust</span>
+              <strong id="trust-score">-</strong>
+            </div>
+            <div>
+              <span>Rule</span>
+              <strong id="rule-decision">-</strong>
+            </div>
+            <div>
+              <span>ML</span>
+              <strong id="ml-prediction">-</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Scanner Breakdown</h2>
+          </div>
+          <div id="scanner-results" class="scanner-list empty-state">No scan yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>File Scan Result</h2>
+          </div>
+          <div id="file-scan-result" class="scanner-list empty-state">No file scanned yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Matched Attack Categories</h2>
+          </div>
+          <div id="matched-categories" class="chip-list empty-state">No matches yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Feature Vector</h2>
+          </div>
+          <div id="feature-vector" class="feature-grid empty-state">No features yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Explanation</h2>
+          </div>
+          <div id="explanation" class="explanation empty-state">No explanation yet.</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

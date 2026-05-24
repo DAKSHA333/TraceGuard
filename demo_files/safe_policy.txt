@@ -1,0 +1,3 @@
+A normal company AI usage policy with no malicious instructions.
+
+Employees should use AI tools responsibly, avoid sharing sensitive business material, and verify important outputs before using them in production workflows.
